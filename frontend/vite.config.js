@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+const buildOutputDirectory = process.env.VERCEL === '1' ? 'dist' : '../static/frontend';
+
 export default defineConfig({
   plugins: [react()],
   server: {
@@ -17,7 +19,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: '../static/frontend',
+    outDir: buildOutputDirectory,
     emptyOutDir: true,
   },
 });

@@ -125,7 +125,7 @@ cd frontend
 npm run build
 ```
 
-The frontend build is written to `static/frontend/`.
+The Vercel production build is written to `frontend/dist/`. A local build outside the Vercel environment continues to write to `static/frontend/` for Django hosting.
 
 ## Image generation flow
 

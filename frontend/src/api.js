@@ -1,10 +1,12 @@
+import { resolveApiBase } from './apiBase.js';
+
 /**
  * API helper — talks to Django REST Framework backend.
- * Uses relative /api routes by default (proxied by Vite in dev and Vercel rewrites in prod)
- * so session and CSRF cookies remain same-origin first-party cookies.
+ * Production always uses same-origin /api routes through Vercel rewrites.
+ * A Vite development override remains available for local workflows.
  */
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+const API_BASE = resolveApiBase(import.meta.env.DEV, import.meta.env.VITE_API_BASE_URL);
 
 function apiUrl(path) {
   return `${API_BASE}${path}`;
