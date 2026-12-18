@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}RoomAI - Premium AI Interior Design{% endblock %}
+
+{% block content %}
+<div class="flex flex-col items-center justify-center min-h-[80vh] text-center space-y-12 animate-fade-in relative">
+
+  <!-- Subtle background glow -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-primary/5 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
+
+  <!-- Hero Section -->
+  <div class="max-w-4xl space-y-6">
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-widest mb-4">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+      </span>
+      RoomAI 2.0 is Live
+    </div>
+
+    <h1 class="text-5xl md:text-7xl font-extrabold text-text-dark tracking-tight leading-tight">
+      Transform your space with <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">AI precision</span>.
+    </h1>
+
+    <p class="text-lg md:text-xl text-text-light max-w-2xl mx-auto leading-relaxed">
+      Upload a photo of your room and instantly generate premium, photorealistic interior designs. Built for homeowners, beloved by professionals.
+    </p>
+
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard:home' %}" class="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-white bg-text-dark hover:bg-black shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+          Go to Dashboard
+        </a>
+      {% else %}
+        <a href="{% url 'accounts:register' %}" class="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-white bg-primary hover:bg-primary/90 shadow-lg shadow-primary/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          Start for Free
+        </a>
+        <a href="{% url 'accounts:login' %}" class="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-text-dark bg-white border border-background-secondary hover:bg-background-main shadow-sm hover:shadow-md transition-all duration-300">
+          Sign In
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Bento Grid Feature Section -->
+  <div class="w-full max-w-6xl mt-24 text-left">
+    <div class="mb-12 text-center">
+      <h2 class="text-3xl font-bold text-text-dark mb-4">Everything you need to redesign.</h2>
+      <p class="text-text-light">Powerful AI features packed into a beautiful, simple interface.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Large Feature -->
+      <div class="md:col-span-2 rounded-3xl bg-white border border-background-secondary p-8 shadow-sm hover:shadow-md transition duration-300 flex flex-col overflow-hidden relative group">
+        <div class="z-10">
+          <div class="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 text-primary">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          </div>
+          <h3 class="text-2xl font-bold text-text-dark mb-2">Lightning Fast Generation</h3>
+          <p class="text-text-light max-w-sm">Experience the power of our optimized AI pipeline. Get 4K photorealistic renders in seconds, not minutes.</p>
+        </div>
+        <!-- Decorative bg elements -->
+        <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-gradient-to-br from-primary/10 to-transparent rounded-full blur-2xl group-hover:scale-110 transition-transform duration-700"></div>
+      </div>
+
+      <!-- Small Feature 1 -->
+      <div class="rounded-3xl bg-white border border-background-secondary p-8 shadow-sm hover:shadow-md transition duration-300">
+        <div class="h-12 w-12 rounded-2xl bg-text-dark/5 flex items-center justify-center mb-6 text-text-dark">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+        </div>
+        <h3 class="text-xl font-bold text-text-dark mb-2">30+ Styles</h3>
+        <p class="text-text-light text-sm">From Minimalist to Mid-Century Modern, explore countless aesthetics.</p>
+      </div>
+
+      <!-- Small Feature 2 -->
+      <div class="rounded-3xl bg-white border border-background-secondary p-8 shadow-sm hover:shadow-md transition duration-300">
+        <div class="h-12 w-12 rounded-2xl bg-success/10 flex items-center justify-center mb-6 text-success">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </div>
+        <h3 class="text-xl font-bold text-text-dark mb-2">High Fidelity</h3>
+        <p class="text-text-light text-sm">Industry-leading output resolution perfect for sharing and printing.</p>
+      </div>
+
+      <!-- Medium Feature -->
+      <div class="md:col-span-2 rounded-3xl bg-text-dark text-white p-8 shadow-xl flex items-center justify-between relative overflow-hidden group">
+        <div class="z-10 max-w-md">
+          <h3 class="text-2xl font-bold mb-2">Ready to transform your home?</h3>
+          <p class="text-muted text-sm mb-6">Join thousands of users designing their dream spaces today.</p>
+          <a href="{% url 'accounts:register' %}" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white text-text-dark font-medium hover:bg-background-main transition">
+            Create Free Account
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </a>
+        </div>
+        <!-- Decorative abstract shape -->
+        <div class="absolute top-0 right-0 w-64 h-full bg-gradient-to-l from-primary/30 to-transparent -skew-x-12 translate-x-12 group-hover:translate-x-4 transition-transform duration-700"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

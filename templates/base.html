@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}AI Room Redesign Platform{% endblock %}</title>
+
+    <!-- Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- compiled Tailwind styles -->
+    <link rel="stylesheet" href="{% static 'css/dist/styles.css' %}" />
+
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body class="bg-background-main text-text-light flex flex-col min-h-screen antialiased opacity-0 transition-opacity duration-700 ease-in-out" style="font-family: 'Inter', sans-serif;" id="page-body">
+    <!-- subtle background pattern optional, using solid color for now -->
+    <div class="fixed inset-0 -z-10 bg-background-main"></div>
+
+    {% include "partials/navbar.html" %}
+
+    <!-- Messages -->
+    {% if messages %}
+      <div class="fixed top-24 left-1/2 transform -translate-x-1/2 z-50 max-w-md space-y-2 px-4" id="messages-container">
+        {% for message in messages %}
+          <div
+            class="rounded-xl px-4 py-3 text-sm font-medium shadow-lg border transition-all duration-300
+            {% if message.tags == 'success' %}bg-success/10 border-success/20 text-success{% elif message.tags == 'error' %}bg-danger/10 border-danger/20 text-danger{% else %}bg-background-secondary/30 border-background-secondary/40 text-text-dark{% endif %}"
+            data-auto-dismiss="true"
+          >
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <main class="flex-1 w-full px-4 py-12 md:py-16">
+      <div class="max-w-7xl mx-auto">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+
+    {% include "partials/footer.html" %}
+
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

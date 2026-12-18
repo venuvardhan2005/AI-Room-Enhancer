@@ -1,0 +1,103 @@
+@layer base {
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+      sans-serif;
+  }
+}
+
+/* Premium form inputs with glassmorphism */
+select,
+.select {
+  @apply block w-full rounded-lg border border-white/15 bg-white/5 backdrop-blur-sm px-4 py-2.5 text-sm text-white placeholder:text-slate-400 shadow-sm transition-all duration-300;
+  @apply focus:border-primary-500/50 focus:bg-white/10 focus:ring-2 focus:ring-primary-500/20 focus:outline-none;
+}
+
+textarea {
+  @apply block w-full rounded-lg border border-white/15 bg-white/5 backdrop-blur-sm px-4 py-2.5 text-sm text-white placeholder:text-slate-400 shadow-sm transition-all duration-300;
+  @apply focus:border-primary-500/50 focus:bg-white/10 focus:ring-2 focus:ring-primary-500/20 focus:outline-none resize-none;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"] {
+  @apply block w-full rounded-lg border border-white/15 bg-white/5 backdrop-blur-sm px-4 py-2.5 text-sm text-white placeholder:text-slate-400 shadow-sm transition-all duration-300;
+  @apply focus:border-primary-500/50 focus:bg-white/10 focus:ring-2 focus:ring-primary-500/20 focus:outline-none;
+}
+
+input[type="file"] {
+  @apply absolute inset-0 h-full w-full cursor-pointer opacity-0;
+}
+
+/* Radio and checkbox styling */
+input[type="radio"],
+input[type="checkbox"] {
+  @apply h-4 w-4 cursor-pointer rounded border-white/20 bg-white/5 text-primary-500 accent-primary-500 transition-all;
+  @apply focus:ring-2 focus:ring-primary-500/20;
+}
+
+/* Premium buttons with gradient and glow */
+button[type="submit"],
+.btn {
+  @apply rounded-lg font-semibold shadow-lg transition-all duration-300 transform;
+}
+
+/* Gradient button styles */
+.btn-primary,
+button.primary {
+  @apply bg-gradient-to-r from-primary-600 to-accent-500 text-white;
+  @apply hover:from-primary-500 hover:to-accent-400 hover:shadow-xl;
+  @apply hover:shadow-primary-600/40 hover:-translate-y-0.5;
+}
+
+.btn-secondary {
+  @apply bg-white/10 border border-white/15 text-white;
+  @apply hover:bg-white/20 hover:border-white/25;
+}
+
+/* Form labels */
+label {
+  @apply text-sm font-medium text-white;
+}
+
+/* Error messages */
+.errorlist {
+  @apply list-none space-y-1;
+}
+
+.errorlist li {
+  @apply rounded-lg bg-red-500/15 border border-red-500/40 px-3 py-2 text-xs text-red-200;
+}
+
+/* Help text */
+.helptext {
+  @apply mt-1 text-xs text-slate-400;
+}
+
+/* Field wrapper with glass effect */
+.form-group {
+  @apply space-y-2;
+}
+
+/* Transition utilities */
+@layer utilities {
+  .transition-all {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  .glass {
+    @apply bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/15;
+  }
+
+  .glass-card {
+    @apply rounded-2xl glass shadow-2xl;
+  }
+
+  .glow-primary {
+    @apply shadow-lg shadow-primary-600/30;
+  }
+
+  .glow-primary-lg {
+    @apply shadow-xl shadow-primary-600/40;
+  }
+}

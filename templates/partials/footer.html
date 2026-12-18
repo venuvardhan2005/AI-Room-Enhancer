@@ -1,0 +1,57 @@
+<footer class="mt-20 bg-background-main border-t border-background-secondary text-text-light">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-light text-white font-bold text-sm shadow-sm shadow-primary/20">
+            AI
+          </div>
+          <span class="font-bold text-text-dark text-lg">RoomAI</span>
+        </div>
+        <p class="text-sm text-muted leading-relaxed">Transform your spaces with AI-powered interior design concepts in seconds.</p>
+      </div>
+
+      <!-- Product Links -->
+      <div>
+        <h4 class="font-semibold text-text-dark mb-4 text-sm uppercase tracking-widest">Product</h4>
+        <ul class="space-y-2">
+          <li><a href="{% url 'dashboard:home' %}" class="text-sm text-text-light hover:text-text-dark transition">Dashboard</a></li>
+          <li><a href="{% url 'redesign:upload' %}" class="text-sm text-text-light hover:text-text-dark transition">Create Redesign</a></li>
+          <li><a href="#" class="text-sm text-text-light hover:text-text-dark transition">Gallery</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h4 class="font-semibold text-text-dark mb-4 text-sm uppercase tracking-widest">Legal</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="text-sm text-text-light hover:text-text-dark transition">Privacy Policy</a></li>
+          <li><a href="#" class="text-sm text-text-light hover:text-text-dark transition">Terms of Service</a></li>
+          <li><a href="#" class="text-sm text-text-light hover:text-text-dark transition">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Status -->
+      <div>
+        <h4 class="font-semibold text-text-dark mb-4 text-sm uppercase tracking-widest">Status</h4>
+        <div class="rounded-xl bg-card-background border border-background-secondary p-4 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="h-2 w-2 rounded-full bg-success animate-pulse"></span>
+            <span class="text-sm font-semibold text-text-dark">Operational</span>
+          </div>
+          <p class="text-xs text-text-light">All systems running smoothly</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- bottom bar -->
+    <div class="border-t border-background-secondary pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted">
+      <p>&copy; {% now "Y" %} RoomAI. All rights reserved.</p>
+      <div class="flex items-center gap-2">
+        <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+        <span>Built with AI intelligence</span>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,588 @@
+{% extends "base.html" %}
+
+{% block title %}Redesign Result · RoomAI{% endblock %}
+
+{% block extra_head %}
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --primary: #2563EB;
+    --primary-dark: #1E40AF;
+    --secondary: #18181B;
+    --bg-main: #FAFAFA;
+    --card-bg: #FFFFFF;
+    --border-color: #E4E4E7;
+  }
+
+  body {
+    background-color: var(--bg-main);
+  }
+
+  /* Typography */
+  h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--secondary);
+  }
+
+  h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--secondary);
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--secondary);
+  }
+
+  p {
+    color: #71717A;
+    line-height: 1.6;
+  }
+
+  /* Forms */
+  .vision-textarea, .style-select, input[type="number"], input[type="text"] {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    color: var(--secondary);
+    padding: 14px 16px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    width: 100%;
+    font-family: inherit;
+    line-height: 1.6;
+  }
+
+  .vision-textarea::placeholder, input::placeholder {
+    color: #64748b;
+  }
+
+  .vision-textarea:hover, .style-select:hover, input[type="number"]:hover, input[type="text"]:hover {
+    border-color: var(--primary);
+  }
+
+  .vision-textarea:focus, .style-select:focus, input[type="number"]:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+
+  .vision-textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  input[type="number"] {
+    font-size: 14px;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+    appearance: none;
+  }
+
+  /* Glassmorphism Cards */
+  .glass-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .glass-card-border {
+    border: 1px solid;
+    border-image: linear-gradient(135deg, rgba(34, 211, 238, 0.3), rgba(168, 85, 247, 0.2)) 1;
+  }
+
+  /* Image Cards */
+  .image-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+
+  .image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .image-card:hover img {
+    transform: scale(1.05);
+  }
+
+  .image-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(2, 6, 23, 0.4), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .image-card:hover .image-card-overlay {
+    opacity: 1;
+  }
+
+  .image-label {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--secondary);
+    border: 1px solid var(--border-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .image-label.original {
+    color: #cbd5e1;
+  }
+
+  .image-label.redesign {
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  /* Download Button Overlay */
+  .download-overlay {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+  }
+
+  .image-card:hover .download-overlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background-color: var(--secondary);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+
+  .download-btn:hover {
+    background-color: #000;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+  }
+
+  /* Prompt Card */
+  .prompt-card {
+    background: #F8FAFC;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    font-family: inherit;
+    overflow: hidden;
+  }
+
+  .prompt-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.5), transparent);
+  }
+
+  .prompt-code {
+    color: var(--secondary);
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    letter-spacing: 0.3px;
+    font-weight: 500;
+  }
+
+  /* Star Rating */
+  .star-rating {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .star {
+    width: 40px;
+    height: 40px;
+    border: 2px solid rgba(34, 211, 238, 0.2);
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-size: 20px;
+    background: rgba(30, 41, 59, 0.5);
+  }
+
+  .star:hover {
+    border-color: var(--primary);
+    background: rgba(34, 211, 238, 0.1);
+    transform: scale(1.1);
+  }
+
+  .star.active {
+    border-color: var(--primary);
+    background: rgba(34, 211, 238, 0.2);
+    color: #22D3EE;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    width: 100%;
+    padding: 14px 20px;
+    background-color: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary:hover {
+    background-color: #000;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  /* Feedback Item */
+  .feedback-item {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .feedback-item:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .rating-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid rgba(37, 99, 235, 0.2);
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInScale {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-in {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .image-card {
+    animation: fadeInScale 0.5s ease-out forwards;
+  }
+
+  .cta-button {
+    padding: 12px 28px;
+    background-color: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cta-button:hover {
+    background-color: #000;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header Section -->
+    <div class="mb-16 animate-in" style="animation-delay: 0s">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 mb-4">
+        <div class="flex-1">
+          <p class="text-sm font-bold text-primary uppercase tracking-widest mb-4">✨ Redesign Complete</p>
+          <h1 class="text-5xl lg:text-6xl font-extrabold mb-4 tracking-tight">{{ result.room_upload.get_style_display|title }} Redesign</h1>
+          <p class="text-lg text-text-light max-w-2xl">Your AI-powered room has been transformed. Review the comparison below and share your feedback.</p>
+        </div>
+        <a href="{% url 'redesign:upload' %}" class="cta-button flex-shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M12 4v16m8-8H4"></path>
+          </svg>
+          Create New
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Grid - VERTICAL LAYOUT -->
+    <div class="space-y-16">
+
+      <!-- SECTION 1: Room Comparison (Full Width) -->
+      <div class="animate-in mb-12" style="animation-delay: 0.1s">
+        <div class="mb-10">
+          <h2 class="text-2xl font-bold mb-3">Room Comparison</h2>
+          <p class="text-slate-400">Side-by-side view of your original and AI-redesigned space</p>
+        </div>
+
+        <!-- Image Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Original Image -->
+          <div class="image-card glass-card border border-slate-700">
+            <img src="{{ result.room_upload.original_image.url }}" alt="Original room" loading="lazy" />
+            <div class="image-card-overlay"></div>
+            <span class="image-label original">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4V5h12v10z"/>
+              </svg>
+              Original
+            </span>
+            <div class="absolute bottom-4 left-4 text-xs text-slate-400">
+              Uploaded {{ result.room_upload.created_at|date:"M d, Y" }}
+            </div>
+          </div>
+
+          <!-- AI Redesign Image -->
+          <div class="image-card glass-card border-primary/20">
+            <img src="{{ result.redesigned_image.url }}" alt="AI Redesigned room" loading="lazy" />
+            <div class="image-card-overlay"></div>
+            <span class="image-label redesign">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 17v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.381z" clip-rule="evenodd"/>
+              </svg>
+              AI Redesign
+            </span>
+
+            <!-- Download Button Overlay -->
+            <div class="download-overlay">
+              <a href="{{ result.redesigned_image.url }}" download class="download-btn">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                Download PNG
+              </a>
+            </div>
+
+            <div class="absolute bottom-4 left-4 text-xs text-primary flex items-center gap-2 font-bold">
+              <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+              Generated by AI
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SECTION 2: AI Prompt Card -->
+      <div class="glass-card p-10 mb-12 animate-in" style="animation-delay: 0.2s">
+        <div class="space-y-6">
+          <div class="flex items-center gap-4 ">
+
+            <h3 class="text-xl font-bold text-white mt-3 pt-8">AI Prompt Used</h3>
+          </div>
+
+          <div class="prompt-card relative">
+            <p class="prompt-code">{{ result.prompt_text }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: Feedback Section (2-Column Grid) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- LEFT: Feedback Form Card -->
+        <div class="glass-card p-10 animate-in" style="animation-delay: 0.3s">
+          <div class="flex items-center gap-4 mb-8">
+
+            <h3 class="text-2xl font-bold text-text-dark">Share Feedback</h3>
+          </div>
+
+          <form method="post" action="{% url 'redesign:feedback' result.pk %}" class="space-y-7">
+            {% csrf_token %}
+
+            <!-- Comment -->
+            <div class="space-y-3">
+              <label class="block text-sm font-bold text-text-dark">Your Thoughts</label>
+              {{ feedback_form.comment }}
+              <p class="text-xs text-muted font-medium">Be specific about what you like or want to improve</p>
+            </div>
+
+            <!-- Rating -->
+            <div class="space-y-3">
+              <label class="block text-sm font-bold text-text-dark">Rate This Design</label>
+              <select name="rating" class="style-select">
+                <option value="1">⭐ 1 - Not what I wanted</option>
+                <option value="2">⭐⭐ 2 - Needs improvement</option>
+                <option value="3">⭐⭐⭐ 3 - It's okay</option>
+                <option value="4">⭐⭐⭐⭐ 4 - Pretty good</option>
+                <option value="5" selected>⭐⭐⭐⭐⭐ 5 - Exactly what I wanted</option>
+              </select>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-primary">
+              Submit Feedback
+            </button>
+          </form>
+        </div>
+
+        <!-- RIGHT: Feedback History -->
+        <div class="animate-in" style="animation-delay: 0.4s">
+          <div class="flex items-center gap-4 mb-8">
+
+            <h3 class="text-2xl font-bold text-text-dark">Feedback History</h3>
+          </div>
+
+          {% if result.feedback_set.all %}
+            <div class="space-y-3 max-h-96 overflow-y-auto pr-2">
+              {% for fb in result.feedback_set.all %}
+                <div class="feedback-item">
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <span class="text-xs font-bold text-muted uppercase tracking-wide">Review</span>
+                    <span class="rating-badge">⭐ {{ fb.rating }}/5</span>
+                  </div>
+                  <p class="text-sm text-text-dark font-medium mb-3 leading-relaxed">{{ fb.comment }}</p>
+                  <p class="text-xs text-muted">{{ fb.created_at|date:"M d, Y" }} • {{ fb.created_at|time:"H:i" }}</p>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="glass-card text-center py-16">
+              <div class="w-14 h-14 rounded-lg bg-slate-700/50 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-7 h-7 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <p class="text-sm font-semibold text-slate-400 mb-2">No feedback yet</p>
+              <p class="text-xs text-slate-500">Start sharing feedback to see it here</p>
+            </div>
+          {% endif %}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Smooth image loading
+  document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('load', function() {
+      this.style.animation = 'fadeInScale 0.5s ease-out';
+    });
+  });
+
+  // Scroll animation for feedback items
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px'
+  };
+
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.animate-in').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+{% endblock %}

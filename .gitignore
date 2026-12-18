@@ -1,0 +1,84 @@
+# Virtual environments
+.venv/
+.venv-1/
+env/
+venv/
+
+# Environment variables (preserve .env.example)
+.env
+.env.local
+.env.production
+.env.*.local
+!.env.example
+
+# Local credentials and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE & OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local SQLite database & backups
+db.sqlite3
+db.sqlite3.*
+*.sqlite3
+*.sqlite3.*
+
+# Local media, static build output & temporary files
+media/
+staticfiles/
+.vite/
+tmp/
+temp/
+dummy*.jpg
+
+# Database exports, dumps & backups
+*.sql
+*.dump
+*.bak
+*.backup
+*.patch
+
+# Node modules
+node_modules/
+frontend/node_modules/
+theme/node_modules/
+# Additional environment files
+.env.*
+!.env.example
+
+# Old project backup
+/room design django project (2)/
+
+# AI service backup
+redesign/ai_service_backup.py
+
+# Generated test images
+/redesign_*.png
+
+# Standalone testing scripts
+/room_check.py
+/test_hf*.py
+/test_mongo.py
+/check_imports.py
+/check_tailwind.py
+/inspect_tailwind.py
+
+# Unnecessary files
+/file.gitignore
+*.log
+*.zip
+
+# Frontend build output
+frontend/dist/

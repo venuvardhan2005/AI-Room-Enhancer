@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In · RoomAI{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-12 px-4">
+  <div class="w-full max-w-md">
+    <!-- Header -->
+    <div class="mb-12 text-center">
+      <h1 class="text-4xl font-bold text-white mb-3">Welcome back</h1>
+      <p class="text-slate-400 text-lg">Sign in to your RoomAI account</p>
+    </div>
+
+    <!-- Login Form Card -->
+    <div class="rounded-2xl bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/15 p-8 shadow-2xl">
+      <form method="post" class="space-y-6">
+        {% csrf_token %}
+
+        <!-- Display form errors -->
+        {% if form.non_field_errors %}
+          <div class="rounded-lg bg-danger/15 border border-danger/40 p-4 text-sm text-danger-100">
+            {% for error in form.non_field_errors %}
+              <p>{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <!-- Username Field -->
+        <div>
+          <label class="block text-sm font-semibold text-white mb-2">Username</label>
+          {{ form.username }}
+          {% if form.username.errors %}
+            <p class="mt-2 text-xs text-danger-300">{{ form.username.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Password Field -->
+        <div>
+          <label class="block text-sm font-semibold text-white mb-2">Password</label>
+          {{ form.password }}
+          {% if form.password.errors %}
+            <p class="mt-2 text-xs text-danger-300">{{ form.password.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Sign In Button -->
+        <button
+          type="submit"
+          class="w-full py-3 rounded-lg font-semibold text-white bg-gradient-to-r from-primary-600 to-accent-500 hover:from-primary-500 hover:to-accent-400 transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg shadow-primary-600/30 hover:shadow-xl hover:shadow-primary-600/40 text-center"
+        >
+          Sign In
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="relative my-8">
+        <div class="absolute inset-0 flex items-center">
+          <div class="w-full border-t border-white/10"></div>
+        </div>
+        <div class="relative flex justify-center text-sm">
+          <span class="px-2 bg-gradient-to-br from-white/10 to-white/5 text-slate-400">New here?</span>
+        </div>
+      </div>
+
+      <!-- Sign Up Link -->
+      <a
+        href="{% url 'accounts:register' %}"
+        class="block w-full py-3 rounded-lg font-semibold text-slate-200 bg-white/5 border border-white/15 hover:bg-white/10 hover:border-white/25 transition-all duration-300 text-center"
+      >
+        Create Account
+      </a>
+    </div>
+
+    <!-- Footer Text -->
+    <p class="text-center text-sm text-slate-500 mt-8">
+      By signing in, you agree to our
+      <a href="#" class="text-primary-400 hover:text-primary-300 transition">Terms of Service</a> and
+      <a href="#" class="text-primary-400 hover:text-primary-300 transition">Privacy Policy</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,514 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Start Redesign · RoomAI{% endblock %}
+
+{% block extra_head %}
+<style>
+  :root {
+    --primary: #2563EB;
+    --primary-dark: #1E40AF;
+    --secondary: #18181B;
+    --bg-main: #FAFAFA;
+    --card-bg: #FFFFFF;
+    --border-color: #E4E4E7;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    min-height: 100vh;
+  }
+
+  .upload-dropzone {
+    position: relative;
+    transition: all 0.35s ease;
+    background-color: var(--card-bg);
+    border: 2px dashed var(--border-color);
+  }
+
+  .upload-dropzone:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .upload-dropzone[data-active="true"] {
+    border-color: var(--primary);
+    box-shadow: 0 0 30px rgba(37, 99, 235, 0.1);
+    background-color: rgba(37, 99, 235, 0.02);
+  }
+
+  .upload-dropzone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .upload-dropzone input[type="file"]::file-selector-button {
+    display: none;
+  }
+
+  .upload-dropzone input[type="file"]::-webkit-file-upload-button {
+    visibility: hidden;
+  }
+
+  .glow-button {
+    background-color: var(--secondary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .glow-button:hover:not(:disabled) {
+    background-color: #000;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .glow-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .form-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+  }
+
+  .form-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .preview-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+  }
+
+  .preview-card.live-preview-card {
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    padding: 16px;
+  }
+
+  .preview-image-container {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .preview-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    opacity: 0.4;
+  }
+
+  .preview-image-container .image-loaded-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    background-color: var(--primary);
+    border-radius: 6px;
+    font-size: 11px;
+    color: #fff;
+    font-weight: 700;
+    opacity: 0;
+    animation: badgeFadeInOut 2.5s ease;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  }
+
+  @keyframes badgeFadeInOut {
+    0% { opacity: 0; transform: translateY(-5px); }
+    15% { opacity: 1; transform: translateY(0); }
+    85% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(5px); }
+  }
+
+  #preview-placeholder-overlay {
+    z-index: 10;
+  }
+
+  .preview-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+  }
+
+  .preview-placeholder.hidden {
+    display: none;
+  }
+
+  .style-select,
+  .vision-textarea {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    color: var(--secondary);
+    padding: 10px 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+  }
+
+  .style-select:hover,
+  .vision-textarea:hover {
+    border-color: var(--primary);
+    background-color: #fff;
+  }
+
+  .style-select:focus,
+  .vision-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    background-color: #fff;
+  }
+
+  .style-select option {
+    background: #0F172A;
+    color: #e2e8f0;
+  }
+
+  .feature-list {
+    background-color: rgba(37, 99, 235, 0.05);
+    border: 1px solid rgba(37, 99, 235, 0.1);
+  }
+
+  .upload-icon {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .label-text {
+    color: var(--secondary);
+    font-weight: 600;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen text-text-dark py-8 md:py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header Section -->
+    <section class="mb-12 text-center">
+      <div class="inline-block mb-4">
+        <span
+          class="text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-4 py-2 rounded-full border border-primary/20">
+          ✨ AI Powered Interior Design
+        </span>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
+        Transform Your Room
+        <span
+          class="block mt-2 text-primary">
+          with AI Magic
+        </span>
+      </h1>
+      <p class="text-lg text-text-light max-w-2xl mx-auto mb-2">
+        Upload a photo of your space and get stunning redesign suggestions powered by advanced AI
+      </p>
+      <p class="text-sm text-muted">
+        Professional results in seconds • No experience needed
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- Upload Form - Left Side -->
+      <div class="lg:col-span-2">
+        <form id="room-upload-form" method="post" enctype="multipart/form-data" class="space-y-6">
+          {% csrf_token %}
+
+          <!-- Image Upload Section -->
+          <div class="form-card rounded-3xl p-8">
+            <label class="block mb-4">
+              <span class="label-text text-base block font-bold">📸 Room Image</span>
+            </label>
+
+            <div id="dropzone"
+              class="upload-dropzone relative flex flex-col items-center justify-center gap-6 rounded-2xl p-12 text-center cursor-pointer group">
+
+              <div class="upload-icon">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                  class="h-16 w-16 mx-auto text-primary/40 group-hover:text-primary transition-colors" fill="none"
+                  viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+
+              <div>
+                <p class="text-text-dark font-bold text-lg mb-1 group-hover:text-primary transition-colors">Drag &
+                  Drop your room photo</p>
+                <p class="text-text-light text-sm">or click to browse your device</p>
+              </div>
+
+              <div class="text-xs text-muted mt-2 flex items-center justify-center gap-3 font-medium">
+                <span>🖼️ JPG or PNG</span>
+                <span class="text-background-secondary font-bold">•</span>
+                <span>📦 Max 10MB</span>
+              </div>
+
+              {{ form.original_image }}
+            </div>
+            <p class="text-xs text-text-light mt-4 text-center font-medium">💡 Pro tip: Best results with well-lit, clear photos of
+              your entire room</p>
+          </div>
+
+          <!-- Style Selection -->
+          <div class="form-card rounded-3xl p-8">
+            <label class="block mb-3">
+              <span class="label-text text-base font-bold">🎨 Design Style</span>
+            </label>
+            <div class="relative">
+              {{ form.style }}
+            </div>
+          </div>
+
+          <!-- Vision Description -->
+          <div class="form-card rounded-3xl p-8">
+            <label class="block mb-3">
+              <span class="label-text text-base font-bold">💭 Your Vision</span>
+            </label>
+            <div class="relative mb-3">
+              {{ form.custom_ideas }}
+            </div>
+            <p class="text-xs text-text-light flex items-start gap-2 font-medium">
+              💡 <span>Examples: "Warm lighting, minimal Scandinavian vibes" or "Luxury modern with marble
+                accents"</span>
+            </p>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit"
+            class="glow-button w-full py-4 rounded-xl text-white font-bold text-lg shadow-2xl flex items-center justify-center gap-3 group">
+            <span
+              class="ai-spinner hidden inline-flex h-6 w-6 rounded-full border-2 border-white border-t-transparent animate-spin"></span>
+            <svg class="w-6 h-6 group-hover:scale-110 transition-transform ai-spinner-idle" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z">
+              </path>
+            </svg>
+            <span class="ai-spinner-idle">Generate AI Redesign</span>
+          </button>
+
+          <div class="flex items-center justify-center gap-2 text-xs text-slate-400">
+            <span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            Secure • Privacy Protected • AI Powered
+          </div>
+        </form>
+      </div>
+
+      <!-- Sidebar - Preview & Steps -->
+      <div class="space-y-6">
+
+        <!-- Live Preview Card -->
+        <div class="preview-card live-preview-card rounded-3xl sticky top-24">
+
+          <div class="flex items-center mb-4">
+            <span class="h-2 w-2 rounded-full bg-primary animate-pulse mr-2"></span>
+            <h3 class="text-sm font-bold text-text-dark">Live Preview</h3>
+          </div>
+
+          <!-- Preview Frame -->
+          <div class="preview-image-container h-64 relative">
+
+            <img id="room-preview" src="{% static 'img/placeholder-room.svg' %}"
+              class="absolute inset-0 w-full h-full object-contain transition-all duration-500"
+              alt="Room preview" />
+
+            <div id="image-loaded-badge" class="image-loaded-badge hidden">✓ Loaded</div>
+
+            <!-- Placeholder -->
+            <div id="preview-placeholder-overlay"
+              class="absolute inset-0 flex flex-col items-center justify-center text-center space-y-3">
+
+              <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-cyan-400/10 border border-cyan-400/20">
+                <svg class="w-6 h-6 text-cyan-400/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16" />
+                </svg>
+              </div>
+
+              <p id="preview-text" class="text-xs text-slate-400">
+                Upload an image to see preview
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- How It Works Card -->
+        <div class="preview-card rounded-3xl p-6">
+          <div class="flex items-center gap-2 mb-5">
+            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 17v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.381z"
+                clip-rule="evenodd"></path>
+            </svg>
+            <h3 class="text-base font-bold text-text-dark">How It Works</h3>
+          </div>
+          <ol class="space-y-3 text-sm text-text-light font-medium">
+            <li class="flex items-start gap-2 p-2 rounded-lg hover:bg-background-main transition-colors">
+              <span class="font-bold text-primary min-w-fit">1️⃣</span>
+              <span>Upload your room photo</span>
+            </li>
+            <li class="flex items-start gap-2 p-2 rounded-lg hover:bg-background-main transition-colors">
+              <span class="font-bold text-primary min-w-fit">2️⃣</span>
+              <span>Choose a design style</span>
+            </li>
+            <li class="flex items-start gap-2 p-2 rounded-lg hover:bg-background-main transition-colors">
+              <span class="font-bold text-primary min-w-fit">3️⃣</span>
+              <span>Share your vision & ideas</span>
+            </li>
+            <li class="flex items-start gap-2 p-2 rounded-lg hover:bg-background-main transition-colors">
+              <span class="font-bold text-primary min-w-fit">4️⃣</span>
+              <span>Get AI redesign instantly</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Features -->
+        <div class="feature-list rounded-3xl p-6">
+          <h3 class="text-base font-bold text-text-dark mb-4">✨ Features</h3>
+          <ul class="space-y-3 text-sm text-text-light font-medium">
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+              Real-time preview
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+              Multiple style options
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+              Custom vision input
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+              Save your designs
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+          <script>
+            document.addEventListener('DOMContentLoaded', function () {
+              const fileInput = document.querySelector('input[type="file"][name*="original"]');
+              const previewImg = document.getElementById('room-preview');
+              const previewOverlay = document.getElementById('preview-placeholder-overlay');
+              const imageBadge = document.getElementById('image-loaded-badge');
+
+              if (!fileInput || !previewImg) return;
+
+              fileInput.addEventListener('change', function (e) {
+                const file = e.target.files[0];
+
+                if (file) {
+                  const validTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp'];
+                  if (!validTypes.includes(file.type)) {
+                    alert('Please select a valid image (JPG, PNG, or WebP)');
+                    return;
+                  }
+
+                  const maxSize = 10 * 1024 * 1024;
+                  if (file.size > maxSize) {
+                    alert('File too large (max 10MB)');
+                    return;
+                  }
+
+                  const reader = new FileReader();
+                  reader.onload = function (event) {
+                    // Directly set image with no delays or complications
+                    previewImg.src = event.target.result;
+                    previewImg.style.opacity = '1';
+                    previewImg.style.display = 'block';
+
+                    // Hide placeholder
+                    if (previewOverlay) {
+                      previewOverlay.style.display = 'none';
+                    }
+
+                    // Show badge
+                    if (imageBadge) {
+                      imageBadge.classList.remove('hidden');
+                      setTimeout(() => imageBadge.classList.add('hidden'), 2500);
+                    }
+                  };
+                  reader.readAsDataURL(file);
+                } else {
+                  previewImg.src = '{% static "img/placeholder-room.svg" %}';
+                  previewImg.style.opacity = '0.4';
+                  if (previewOverlay) previewOverlay.style.display = 'flex';
+                  if (imageBadge) imageBadge.classList.add('hidden');
+                }
+              });
+            });
+          </script>
+
+          <script>
+            // Drag and drop functionality
+            document.addEventListener('DOMContentLoaded', function () {
+              const fileInput = document.querySelector('input[type="file"][name*="original"]');
+              const dropzone = document.getElementById('dropzone');
+
+              if (!dropzone || !fileInput) return;
+
+              ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropzone.addEventListener(eventName, preventDefaults, false);
+              });
+
+              function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+
+              dropzone.addEventListener('dragover', () => dropzone.setAttribute('data-active', 'true'));
+              dropzone.addEventListener('dragleave', () => dropzone.setAttribute('data-active', 'false'));
+
+              dropzone.addEventListener('drop', function (e) {
+                dropzone.setAttribute('data-active', 'false');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                  fileInput.files = files;
+                  const event = new Event('change', { bubbles: true });
+                  fileInput.dispatchEvent(event);
+                }
+              });
+            });
+          </script>
+{% endblock %}

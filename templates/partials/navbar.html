@@ -1,0 +1,58 @@
+{% load static %}
+<header class="fixed inset-x-0 top-0 z-50 bg-background-main/80 backdrop-blur-lg border-b border-background-secondary shadow-sm">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <!-- logo -->
+      <a href="{% url 'dashboard:home' %}" class="flex items-center gap-2 font-bold text-xl text-text-light hover:text-primary transition-colors">
+        <div class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-light text-white font-bold text-sm shadow-md shadow-primary/20">
+          AI
+        </div>
+        <span class="hidden sm:inline">RoomAI</span>
+      </a>
+
+      <!-- desktop nav links -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="{% url 'dashboard:home' %}" class="text-text-light hover:text-text-dark transition text-sm font-medium">Dashboard</a>
+        <a href="{% url 'redesign:upload' %}" class="text-text-light hover:text-text-dark transition text-sm font-medium">New Redesign</a>
+      </div>
+
+      <!-- actions/profile -->
+      <div class="flex items-center space-x-4">
+        <!-- mobile menu button -->
+        <button id="mobile-menu-button" class="md:hidden text-text-light focus:outline-none">
+          <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        {% if user.is_authenticated %}
+          <div class="relative">
+            <button id="profile-button" class="flex items-center gap-2 focus:outline-none">
+              <span class="sr-only">Open profile menu</span>
+              <span class="text-sm font-medium text-text-light">{{ user.username }}</span>
+              <svg class="h-5 w-5 text-text-light" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-44 rounded-xl bg-card-background shadow-xl py-2 ring-1 ring-black/20">
+              <a href="{% url 'dashboard:home' %}" class="block px-4 py-2 text-sm text-text-light hover:bg-background-secondary">Dashboard</a>
+              <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="w-full text-left px-4 py-2 text-sm text-text-light hover:bg-background-secondary">Logout</button>
+              </form>
+            </div>
+          </div>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="px-4 py-2 rounded-lg text-sm font-semibold text-text-dark bg-transparent hover:bg-background-secondary transition">Sign In</a>
+          <a href="{% url 'accounts:register' %}" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-primary hover:bg-primary/90 shadow-sm transition">Get Started</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden">
+      <a href="{% url 'dashboard:home' %}" class="block px-4 py-2 text-sm text-text-light hover:bg-background-secondary">Dashboard</a>
+      <a href="{% url 'redesign:upload' %}" class="block px-4 py-2 text-sm text-text-light hover:bg-background-secondary">New Redesign</a>
+    </div>
+  </nav>
+</header>

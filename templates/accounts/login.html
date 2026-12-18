@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In · RoomAI{% endblock %}
+
+{% block content %}
+  <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="w-full max-w-md">
+      <!-- Header -->
+      <div class="mb-12 text-center">
+        <h1 class="text-4xl sm:text-5xl font-bold text-text-dark mb-3 tracking-tight">
+          Welcome back
+        </h1>
+        <p class="text-text-light text-lg">
+          Sign in to your RoomAI account
+        </p>
+      </div>
+
+      <!-- Minimalist Card -->
+      <div class="rounded-3xl bg-white border border-background-secondary p-8 shadow-xl">
+        <form method="post" class="space-y-6">
+          {% csrf_token %}
+
+          <!-- Non-field errors -->
+          {% if form.non_field_errors %}
+            <div class="rounded-lg bg-danger/10 border border-danger/20 p-4 text-sm text-danger">
+              {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <!-- Username field -->
+          <div class="relative">
+            {% if form.username %}
+              {{ form.username }}
+            {% endif %}
+            <label for="{{ form.username.id_for_label }}" class="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-muted peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-focus:top-1/2 peer-focus:-translate-y-1/2 peer-focus:text-sm transition-all">
+              Username
+            </label>
+            {% if form.username.errors %}
+              <p class="mt-2 text-xs text-danger">{{ form.username.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <!-- Password field -->
+          <div class="relative">
+            {% if form.password %}
+              {{ form.password }}
+            {% endif %}
+            <label for="{{ form.password.id_for_label }}" class="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-muted peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-focus:top-1/2 peer-focus:-translate-y-1/2 peer-focus:text-sm transition-all">
+              Password
+            </label>
+            {% if form.password.errors %}
+              <p class="mt-2 text-xs text-danger">{{ form.password.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="w-full py-3 rounded-lg font-semibold text-white bg-text-dark hover:bg-black transition-all duration-300 transform hover:-translate-y-0.5 shadow-md shadow-black/20 hover:shadow-lg"
+          >
+            Sign In
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="relative my-8">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-background-secondary"></div>
+          </div>
+          <div class="relative flex justify-center text-sm">
+            <span class="px-2 bg-white text-text-light">
+              New here?
+            </span>
+          </div>
+        </div>
+
+        <a
+          href="{% url 'accounts:register' %}"
+          class="block w-full py-3 rounded-lg font-semibold text-text-dark bg-white border border-background-secondary hover:bg-background-main transition-all duration-300 text-center shadow-sm"
+        >
+          Create Account
+        </a>
+      </div>
+
+      <!-- Terms -->
+      <p class="text-center text-sm text-text-light mt-8">
+        By signing in, you agree to our <a href="#" class="text-primary hover:text-primary-light transition">Terms</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}
